@@ -1,0 +1,75 @@
+# personal_finance_chatbot.py
+
+import random
+
+# Simulated user roles
+USER_ROLES = ["student", "professional"]
+
+# Example spending categories
+CATEGORIES = ["food", "transport", "entertainment", "education", "utilities"]
+
+# Simulated financial advice by role
+ADVICE = {
+    "student": {
+        "tone": "friendly",
+        "savings_tip": "Try to save at least 10% of your monthly stipend or allowance.",
+        "investment_tip": "Consider learning about low-risk investment options like fixed deposits or student-friendly ETFs.",
+    },
+    "professional": {
+        "tone": "professional",
+        "savings_tip": "Aim to build an emergency fund covering 3-6 months of expenses.",
+        "investment_tip": "Diversify your portfolio with a mix of stocks, bonds, and retirement accounts."
+    }
+}
+
+# Budget summary generator
+def generate_budget_summary(role):
+    budget = {category: random.randint(50, 300) for category in CATEGORIES}
+    total = sum(budget.values())
+    summary = f"\nHere’s your estimated monthly spending breakdown:\n"
+    for category, amount in budget.items():
+        summary += f" - {category.capitalize()}: ${amount}\n"
+    summary += f"Total: ${total}\n"
+    return summary
+
+# Tone adaptation (simple)
+def respond_with_tone(message, role):
+    if role == "student":
+        return f"Hey! 😊 {message}"
+    else:
+        return f"Certainly. {message}"
+
+# Main chatbot logic
+def personal_finance_chatbot():
+    print("👋 Welcome to the Personal Finance Chatbot!")
+    role = input("Are you a student or a professional? ").strip().lower()
+
+    if role not in USER_ROLES:
+        print("Sorry, I can currently assist only students or professionals.")
+        return
+
+    print(respond_with_tone("How can I help you today? (Ask about savings, investments, or budget)", role))
+
+    while True:
+        user_input = input("You: ").lower()
+
+        if "savings" in user_input:
+            print(respond_with_tone(ADVICE[role]["savings_tip"], role))
+
+        elif "investment" in user_input:
+            print(respond_with_tone(ADVICE[role]["investment_tip"], role))
+
+        elif "budget" in user_input:
+            summary = generate_budget_summary(role)
+            print(respond_with_tone(summary, role))
+
+        elif "exit" in user_input or "bye" in user_input:
+            print(respond_with_tone("Thanks for chatting! Stay financially smart! 💰", role))
+            break
+
+        else:
+            print(respond_with_tone("I'm not sure about that. Try asking about savings, investments, or budget.", role))
+
+# Run the chatbot
+if __name__ == "__main__":
+    personal_finance_chatbot()
